@@ -1,0 +1,31 @@
+
+# Java
+*.class
+*.jar
+
+# Maven
+target/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+
+# IntelliJ
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Arquivos confidenciais
+.env
+.env.*
+!.env.example
