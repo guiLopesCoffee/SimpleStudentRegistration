@@ -2,7 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package br.com;
+package br.com.screen;
+
+import br.com.classes.Student;
+import br.com.classes.StudentValidation;
+import br.com.dao.StudentDAO;
+import jakarta.persistence.EntityManagerFactory;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -32,12 +41,12 @@ public class Main extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        txtFirstname = new javax.swing.JTextField();
+        txtFirstName = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
+        rbWoman = new javax.swing.JRadioButton();
+        rbMan = new javax.swing.JRadioButton();
         jLabel4 = new javax.swing.JLabel();
-        txtAge = new javax.swing.JSpinner();
+        spinnerAge = new javax.swing.JSpinner();
         jLabel5 = new javax.swing.JLabel();
         txtPhone = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
@@ -54,21 +63,22 @@ public class Main extends javax.swing.JFrame {
 
         jLabel2.setText("First Name:");
 
-        txtFirstname.addActionListener(this::txtFirstnameActionPerformed);
+        txtFirstName.addActionListener(this::txtFirstNameActionPerformed);
 
         jLabel3.setText("Sex:");
 
-        buttonGroup1.add(jRadioButton1);
-        jRadioButton1.setText("Woman");
-        jRadioButton1.addMouseListener(new java.awt.event.MouseAdapter() {
+        buttonGroup1.add(rbWoman);
+        rbWoman.setText("Woman");
+        rbWoman.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                jRadioButton1MouseExited(evt);
+                rbWomanMouseExited(evt);
             }
         });
 
-        buttonGroup1.add(jRadioButton2);
-        jRadioButton2.setText("Man");
-        jRadioButton2.setName(""); // NOI18N
+        buttonGroup1.add(rbMan);
+        rbMan.setSelected(true);
+        rbMan.setText("Man");
+        rbMan.setName(""); // NOI18N
 
         jLabel4.setText("Age:");
 
@@ -102,12 +112,12 @@ public class Main extends javax.swing.JFrame {
                                 .addGap(43, 43, 43)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel2)
-                                    .addComponent(txtFirstname, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtFirstName, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel3)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jRadioButton1)
+                                        .addComponent(rbWoman)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jRadioButton2))
+                                        .addComponent(rbMan))
                                     .addComponent(jLabel5)
                                     .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -115,13 +125,15 @@ public class Main extends javax.swing.JFrame {
                                 .addComponent(btnEnter)))
                         .addGap(34, 34, 34)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtAge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(spinnerAge)
+                                .addGap(170, 170, 170))
                             .addComponent(jLabel4)
                             .addComponent(jLabel6)
                             .addComponent(txtLastName, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel7)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(58, Short.MAX_VALUE))
+                .addGap(58, 58, 58))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -134,7 +146,7 @@ public class Main extends javax.swing.JFrame {
                     .addComponent(jLabel6))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtFirstname, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFirstName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtLastName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -142,9 +154,9 @@ public class Main extends javax.swing.JFrame {
                     .addComponent(jLabel4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jRadioButton1)
-                    .addComponent(jRadioButton2)
-                    .addComponent(txtAge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(rbWoman)
+                    .addComponent(rbMan)
+                    .addComponent(spinnerAge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
@@ -156,7 +168,7 @@ public class Main extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btnEnter))
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addContainerGap(55, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -173,21 +185,60 @@ public class Main extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtFirstnameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFirstnameActionPerformed
+    private void txtFirstNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFirstNameActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtFirstnameActionPerformed
+    }//GEN-LAST:event_txtFirstNameActionPerformed
 
     private void txtPhoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhoneActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPhoneActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
-        // TODO add your handling code here:
+        try {
+            Student student = new Student();
+            StudentDAO dao = new StudentDAO();
+            
+            //Insertion
+            student.setFirstName(txtFirstName.getText().trim());
+            student.setLastName(txtLastName.getText().trim());
+            
+            if (rbWoman.isSelected()){
+                student.setSex("Woman");
+            } else {
+                student.setSex("Man");
+            }
+            
+            student.setAge((Integer) spinnerAge.getValue());
+            student.setPhoneNumber(txtPhone.getText().trim());
+            student.setAddress(txtAddress.getText());
+            
+            
+            //validation of empty fields
+            List<String> emptyFields = 
+                    StudentValidation.validationRegister(student);
+            
+            if(!emptyFields.isEmpty()){
+                JOptionPane.showMessageDialog(this,
+                    emptyFields.get(0),
+                    "Erro de validação",
+                    JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            
+            dao.register(student);
+            
+            System.out.println("Student successfully registered");
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        
+        
     }//GEN-LAST:event_btnEnterActionPerformed
 
-    private void jRadioButton1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jRadioButton1MouseExited
+    private void rbWomanMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rbWomanMouseExited
         // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton1MouseExited
+    }//GEN-LAST:event_rbWomanMouseExited
 
     /**
      * @param args the command line arguments
@@ -225,12 +276,12 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JRadioButton rbMan;
+    private javax.swing.JRadioButton rbWoman;
+    private javax.swing.JSpinner spinnerAge;
     private javax.swing.JTextArea txtAddress;
-    private javax.swing.JSpinner txtAge;
-    private javax.swing.JTextField txtFirstname;
+    private javax.swing.JTextField txtFirstName;
     private javax.swing.JTextField txtLastName;
     private javax.swing.JTextField txtPhone;
     // End of variables declaration//GEN-END:variables
