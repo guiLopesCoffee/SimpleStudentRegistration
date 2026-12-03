@@ -76,7 +76,6 @@ public class Main extends javax.swing.JFrame {
         });
 
         buttonGroup1.add(rbMan);
-        rbMan.setSelected(true);
         rbMan.setText("Man");
         rbMan.setName(""); // NOI18N
 
@@ -194,6 +193,7 @@ public class Main extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPhoneActionPerformed
 
     private void btnEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterActionPerformed
+
         try {
             Student student = new Student();
             StudentDAO dao = new StudentDAO();
@@ -220,22 +220,37 @@ public class Main extends javax.swing.JFrame {
             if(!emptyFields.isEmpty()){
                 JOptionPane.showMessageDialog(this,
                     emptyFields.get(0),
-                    "Erro de validação",
+                    "Validation Error",
                     JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            //Sex
+            if (buttonGroup1.getSelection() == null){
+                JOptionPane.showMessageDialog(null, 
+                        "Selecting a gender is necessary.", " Validation Error!",
+                        JOptionPane.WARNING_MESSAGE);
                 return;
             }
             
             
             dao.register(student);
+            JOptionPane.showMessageDialog(null, "Student successfully registered");
             
-            System.out.println("Student successfully registered");
+            //Clearing the fields
+            clean();
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        
     }//GEN-LAST:event_btnEnterActionPerformed
-
+    public void clean(){
+        txtFirstName.setText("");
+        txtLastName.setText("");
+        buttonGroup1.clearSelection();
+        txtPhone.setText("");
+        txtAddress.setText("");
+    }
+    
     private void rbWomanMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rbWomanMouseExited
         // TODO add your handling code here:
     }//GEN-LAST:event_rbWomanMouseExited
